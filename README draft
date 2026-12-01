@@ -1,0 +1,61 @@
+# Running the Email Draft Generator
+
+## What the script does
+
+`draft_emails.py` reads an Excel ledger and contact list, selects eligible overdue invoices, and uses the existing Azure AI Foundry agent `CreditControl-EmailDrafter` to draft one email per account.
+
+It does not send emails. Drafts and CSV reports are saved locally.
+
+## Requirements
+
+- Python 3
+- The workbook `Test_ledger_anonymised.xlsx`, unless you provide another file
+- Access to the Azure AI Foundry project and its `CreditControl-EmailDrafter` agent
+- Azure authentication available through `DefaultAzureCredential` (for example, Azure CLI login)
+
+Install the Python packages if they are not already installed:
+
+```bash
+python3 -m pip install pandas openpyxl azure-ai-projects azure-identity openai
+
+Configure Azure access
+Set FOUNDRY_PROJECT_ENDPOINT to the Project endpoint shown in the Azure AI Foundry project overview. It commonly looks like:
+
+In macOS Terminal or the VS Code integrated terminal:
+
+Replace the endpoint placeholder with the actual endpoint. The export applies only to the current terminal session. Run the script from that same terminal. The script does not load a .env file automatically.
+
+Run
+Run
+From the directory containing draft_emails.py:
+
+By default, the script reads Test_ledger_anonymised.xlsx next to the script and writes results to ./output.
+
+To specify different paths:
+
+Invoice selection
+The script excludes rows that have a missing account number, are not invoices, have an invalid or non-positive amount, have an invalid due date, are due today or in the future, are marked as disputed, or have no currency.
+
+Eligible invoices are assigned a reminder stage based on how overdue they are:
+
+Days overdue	Stage
+1–14	1
+15–44	2
+45 or more	3
+Invoices are grouped by account and customer. The script stops if an account number is associated with multiple customer names. It does not create a draft for an account with mixed currencies or no available email address.
+
+Output
+
+The output directory contains:
+
+drafts/ — generated email drafts as text files, when agent output passes validation
+summary.csv — one summary row per processed account
+exceptions.csv — invoices excluded or not drafted, with the reason
+The script checks generated drafts for the expected invoice numbers and amounts, the total due, and references to excluded documents. Drafts that fail these checks are not saved.
+
+Troubleshooting
+FOUNDRY_PROJECT_ENDPOINT environment variable is not set: Set the variable in the terminal session used to run the script.
+Authentication or access error: Run az login and confirm your account has access to the Foundry project and agent.
+Agent not found or unavailable: Confirm the project contains an agent named CreditControl-EmailDrafter.
+Missing workbook or columns: Check the input path and ensure the workbook has Ledger and Client emails sheets with the required columns.
+
