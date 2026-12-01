@@ -1,0 +1,19 @@
+spec Prompt
+
+Our use case is “Overdue Invoice Chaser Emails”. Act as a developer using spec-driven development. Start by drafting a short SPEC.md for the team to review. Stop after the specification and open questions. Wait for our approval before writing code.
+
+Our goal is to turn an aged debtors report into one reviewable draft email per client contact. The report contains client, contact, invoice number, amount, currency, due date, days overdue and dispute status. A mail merge macro already exists. If its interface is available, describe how our output can feed it.
+
+Write testable requirements using the event’s acceptance criteria and priorities:
+
+AC1 — Must. Every overdue, undisputed invoice appears in exactly one draft. Flag the missing-contact case as an open decision because it affects this rule.
+AC2 — Must. Group eligible invoices into one draft per client contact. Use the highest stage among that contact’s eligible invoices. The proposed stages, pending Credit Control confirmation, are 1–14 days for a reminder, 15–44 for a second reminder, and 45+ for a final notice.
+AC3 — Must. Exclude disputed and not-yet-due invoices from drafts and show them on a separate exceptions list with a reason. An excluded invoice must never raise the stage of an email.
+AC4 — Must. Preserve the source invoice numbers, amounts, currencies and due dates in the finished drafts.
+AC5 — Should. Show the number of emails and total value at each stage. Keep currencies separate. Ask how Finance wants values allocated when a draft contains invoices from several stages.
+AC6 — Should. Use FDM’s supplied wording as the reference. Each stage becomes firmer while remaining courteous. All emails are drafts for human review.
+AC7 — Could. Allow wording to be tailored for key accounts or non-UK entities.
+
+Include a short decision table and Given/When/Then examples that Adil, our tester, can check independently. Cover days 0, 1, 14, 15, 44 and 45, mixed-stage invoices, a disputed oldest invoice, foreign currency and a missing contact. Identify any decision needed for a client with multiple contacts.
+
+Propose exact rules in Excel or code for filtering, grouping, staging and totals. Use AI for the email wording. Clearly mark assumptions and questions for Credit Control.
