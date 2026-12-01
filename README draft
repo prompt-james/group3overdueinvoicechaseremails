@@ -51,7 +51,7 @@ The output directory contains:
 drafts/ — generated email drafts as text files, when agent output passes validation
 summary.csv — one summary row per processed account
 exceptions.csv — invoices excluded or not drafted, with the reason
-The script checks generated drafts for the expected invoice numbers and amounts, the total due, and references to excluded documents. Drafts that fail these checks are not saved.
+The script checks generated drafts for the expected invoice numbers, and amounts, the total due, and references to excluded documents. Drafts that fail these checks are not saved.
 
 Troubleshooting
 FOUNDRY_PROJECT_ENDPOINT environment variable is not set: Set the variable in the terminal session used to run the script.
